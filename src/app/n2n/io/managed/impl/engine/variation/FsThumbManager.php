@@ -182,8 +182,8 @@ class FsThumbManager implements ThumbManager {
 	
 	private function findThumbFsPaths() {
 		$fsPath = $this->fileSource->getFileFsPath();
-		return $fsPath->getParent()->getChildren(QualifiedNameBuilder::RES_FOLDER_PREFIX 
-				. '*' . DIRECTORY_SEPARATOR . $fsPath->getName());
+		return $fsPath->getParent()->getChildren(QualifiedNameBuilder::RES_FOLDER_PREFIX
+				. '*' . DIRECTORY_SEPARATOR . $fsPath->getName() . '*');
 	}
 	
 	public function clear() {
