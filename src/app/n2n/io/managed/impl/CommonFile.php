@@ -87,11 +87,9 @@ class CommonFile implements File {
 		$info = pathinfo($originalName);
 		$this->originalExtension = $info['extension'] ?? null;
 	}
-	
-	/**
-	 * @return string
-	 */
+
 	public function getOriginalExtension(): ?string {
+		$this->getOriginalName();
 		return $this->originalExtension;
 	}
 	
