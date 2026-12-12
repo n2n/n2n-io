@@ -45,7 +45,7 @@ class FileMimeTypeAndExtensionValidator extends SimpleValidatorAdapter {
 		CastUtils::assertTrue($file instanceof File);
 
 		$validatable->addError(ValidationMessages::fileType($file,
-				array_map(fn (MimeTypeSpec $s) => $s->mimeType, $this->mimeTypeSpecs),
+				array_map(fn (MimeTypeSpec $s) => $s->__toString(), $this->mimeTypeSpecs),
 				$this->readLabel($validatable)));
 	}
 }
