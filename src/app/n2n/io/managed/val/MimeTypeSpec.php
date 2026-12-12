@@ -10,6 +10,11 @@ class MimeTypeSpec {
 		ArgUtils::valArray($this->extensions, 'string');
 	}
 
+	function __toString(): string {
+		return $this->mimeType . ' ('
+				. join(', ', array_map(fn (string $e) => '.' . $e, $this->extensions))  . ')';
+	}
+
 	/**
 	 * @param array $arg
 	 * @return MimeTypeSpec[]
