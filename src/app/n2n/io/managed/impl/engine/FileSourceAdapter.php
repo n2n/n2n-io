@@ -173,7 +173,7 @@ abstract class FileSourceAdapter implements FileSource {
 	
 	public function getMimeType(): string {
 		$this->ensureValid();
-		return mime_content_type((string) $this->fileFsPath);
+		return mime_content_type((string) $this->fileFsPath) ?: 'application/octet-stream';
 	}
 	
 	/* (non-PHPdoc)
