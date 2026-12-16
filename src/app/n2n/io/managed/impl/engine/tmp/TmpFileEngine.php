@@ -43,21 +43,19 @@ class TmpFileEngine {
 	const INFO_ORIGINAL_NAME_KEY = 'originalName';
 	const INFO_SESSION_ID_KEY = 'sessionId';
 
-	private $fsPath;
 	private $dirPerm;
 	private $filePerm;
 	private $fileManagerName;
 
-	public function __construct(FsPath $fsPath, private FsPath $sessionDirFsPath, ?string $dirPerm, ?string $filePerm,
+	public function __construct(public readonly FsPath $dirFsPath, public readonly FsPath $sessionDirFsPath, ?string $dirPerm, ?string $filePerm,
 			string $fileManagerName) {
-		$this->fsPath = $fsPath;
 		$this->dirPerm = $dirPerm;
 		$this->filePerm = $filePerm;
 		$this->fileManagerName = $fileManagerName;
 	}
 
 	private function createThreadTmpFileSource() {
-		$fileFsPath = new FsPath(tempnam((string) $this->fsPath, self::THREAD_PREFIX));
+		$fileFsPath = new FsPath(tempnam((string) $this->dirFsPath, self::THREAD_PREFIX));
 		if ($this->filePerm !== null) {
 			$fileFsPath->chmod($this->filePerm);
 		}

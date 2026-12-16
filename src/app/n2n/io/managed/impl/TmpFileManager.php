@@ -32,11 +32,12 @@ use n2n\io\managed\File;
 use n2n\reflection\ObjectAdapter;
 use n2n\io\managed\impl\engine\QualifiedNameFormatException;
 use n2n\context\config\LookupSession;
+use n2n\util\io\fs\FsPath;
 
 class TmpFileManager extends ObjectAdapter implements RequestScoped {
 	const TMP_DIR = 'files';
 
-	private $tmpFileEngine;
+	private TmpFileEngine $tmpFileEngine;
 
 	private function _init(VarStore $varStore, IoConfig $ioConfig) {
 		$tmpDirFsPath = $varStore->requestDirFsPath(VarStore::CATEGORY_TMP, N2N::NS, self::TMP_DIR);
@@ -46,6 +47,14 @@ class TmpFileManager extends ObjectAdapter implements RequestScoped {
 				$ioConfig->getPrivateFilePermission(), self::class);
 
 		$this->cleanUp();
+	}
+
+	public FsPath $dirFsPath {
+		get => $this->tmpFileEngine->dirFsPath;
+	}
+
+	public FsPath $sessionFsPath {
+		get => $this->tmpFileEngine->sessionDirFsPath;
 	}
 
 	/**
